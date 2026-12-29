@@ -1,0 +1,8 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "luxafor-orb"
+name = "Luxafor Orb"
+version = "0.1.0"
+contract = "1.23"
+entry = "init.ts"
+description = "Affiche l'état du Luxafor Orb dans la barre latérale Desktop."
+capabilities = ["server-rpc"]

@@ -19,6 +19,7 @@ test("enregistre une réponse RPC même quand le plugin est désactivé", async 
   }
   const cleanup = await plugin.setup(ctx)
   assert.equal((await handler()).connected, false)
+  assert.equal((await handler()).ledOff, false)
   await cleanup()
   assert.equal(disposed, true)
 })

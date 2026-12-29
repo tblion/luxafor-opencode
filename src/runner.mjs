@@ -1,7 +1,9 @@
 import { normalizeOptions } from "./state.mjs"
 import { refresh } from "./controller.mjs"
+import { createIdlePowerTracker } from "./idle-power.mjs"
 
-export function createRunner(ctx, rawOptions, makeOrb, publish = () => {}) {
+export function createRunner(ctx, rawOptions, makeOrb, publish = () => {}, runtime = {}) {
+  const { idleTimeout = 3_600_000, now = Date.now, schedule = setTimeout, cancel = clearTimeout } = runtime
   let options
   try {
     options = normalizeOptions(rawOptions)
@@ -15,17 +17,34 @@ export function createRunner(ctx, rawOptions, makeOrb, publish = () => {}) {
   let timer
   let running = Promise.resolve()
   let lastError
+  let ledOff = false
+  let needsHidConfirmation = false
+  const idlePower = createIdlePowerTracker({ timeout: idleTimeout })
   const run = () => {
-    running = refresh(ctx, orb, options).then(({ state, color }) => {
+    running = refresh(ctx, options).then(async ({ state, color }) => {
       lastError = undefined
-      publish({ state, color: `#${color.map((component) => component.toString(16).padStart(2, "0")).join("")}`, connected: true, error: null })
+      const shouldTurnOff = idlePower.update(state, now())
+      if (!shouldTurnOff || !ledOff || needsHidConfirmation) {
+        await orb.set(shouldTurnOff ? [0, 0, 0] : color)
+      }
+      ledOff = shouldTurnOff
+      needsHidConfirmation = false
+      publish({
+        state,
+        color: ledOff ? "#888888" : `#${color.map((component) => component.toString(16).padStart(2, "0")).join("")}`,
+        connected: true,
+        error: null,
+        ledOff,
+      })
     }).catch((error) => {
       if (lastError !== error.message) console.error("[luxafor-orb]", error.message)
       lastError = error.message
-      publish({ state: "unavailable", color: "#888888", connected: false, error: error.message })
+      needsHidConfirmation = true
+      idlePower.update("unavailable", now())
+      publish({ state: "unavailable", color: "#888888", connected: false, error: error.message, ledOff })
     }).finally(() => {
       if (!stopped) {
-        timer = setTimeout(run, 2000)
+        timer = schedule(run, 2000)
         timer.unref?.()
       }
     })
@@ -33,7 +52,7 @@ export function createRunner(ctx, rawOptions, makeOrb, publish = () => {}) {
   run()
   return async () => {
     stopped = true
-    clearTimeout(timer)
+    cancel(timer)
     await running
     if (options.shutdown === "off") {
       try { await orb.set([0, 0, 0]) } catch {}

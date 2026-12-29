@@ -1,6 +1,6 @@
 import { aggregate, rgb } from "./state.mjs"
 
-export async function refresh(client, orb, options) {
+export async function refresh(client, options) {
   const request = { signal: AbortSignal.timeout(5000) }
   const [activeSessions, locations] = await Promise.all([
     client.session.active(request),
@@ -20,6 +20,5 @@ export async function refresh(client, orb, options) {
   }
   const state = aggregate(snapshot, options)
   const color = rgb(state, options)
-  await orb.set(color)
   return { state, color }
 }

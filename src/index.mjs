@@ -7,7 +7,7 @@ import { Service } from "@opencode/client/service"
 import { assertServiceProcess } from "./service.mjs"
 
 const KEY = Symbol.for("opencode-luxafor-orb.shared")
-const unavailable = { state: "unavailable", color: "#888888", connected: false, error: null }
+const unavailable = { state: "unavailable", color: "#888888", connected: false, error: null, ledOff: false }
 
 function sharedRunner(options) {
   return createShared((publish) => {

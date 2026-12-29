@@ -9,6 +9,7 @@ test("reports the state as unavailable until the server confirms it", () => {
     color: "#888888",
     connected: false,
     error: null,
+    ledOff: false,
   })
 })
 
@@ -16,7 +17,16 @@ test("presents a server-confirmed status and configured color", () => {
   assert.deepEqual(presentLampStatus({
     state: "attention", color: "#f01010", connected: true, error: null,
   }), {
-    state: "attention", label: "Attention requise", color: "#f01010", connected: true, error: null,
+    state: "attention", label: "Attention requise", color: "#f01010", connected: true, error: null, ledOff: false,
+  })
+})
+
+test("signale une LED éteinte par économie d'énergie", () => {
+  assert.deepEqual(presentLampStatus({
+    state: "idle", color: "#00ff00", connected: true, error: null, ledOff: true,
+  }), {
+    state: "idle", label: "Inactif — LED éteinte", color: "#888888", connected: true,
+    error: null, ledOff: true,
   })
 })
 
@@ -29,6 +39,7 @@ test("does not present a disconnected server state as a real lamp state", () => 
     color: "#888888",
     connected: false,
     error: "HID indisponible",
+    ledOff: false,
   })
 })
 

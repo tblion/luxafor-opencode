@@ -1,12 +1,41 @@
 {
   "name": "opencode-luxafor-orb",
   "version": "0.1.0",
-  "private": true,
+  "description": "OpenCode plugin that shows local session status on a Luxafor Orb, in the TUI, and in OpenCode Desktop.",
+  "author": "Thomas Blion",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tblion/luxafor-opencode.git"
+  },
+  "homepage": "https://github.com/tblion/luxafor-opencode#readme",
+  "bugs": {
+    "url": "https://github.com/tblion/luxafor-opencode/issues"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "luxafor",
+    "orb",
+    "tui"
+  ],
   "type": "module",
+  "files": [
+    "src/",
+    "gui/",
+    "tui.tsx",
+    "README.md",
+    "README.fr.md",
+    "README.ru.md",
+    "README.es.md",
+    "README.de.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./src/index.mjs",
     "./tui": "./tui.tsx",
-    "./rpc": "./src/rpc.mjs"
+    "./rpc": "./src/rpc.mjs",
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"

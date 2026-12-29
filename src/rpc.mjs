@@ -7,8 +7,9 @@ const statusSchema = {
     color: { type: "string" },
     connected: { type: "boolean" },
     error: { type: ["string", "null"] },
+    ledOff: { type: "boolean" },
   },
-  required: ["state", "color", "connected", "error"],
+  required: ["state", "color", "connected", "error", "ledOff"],
   additionalProperties: false,
 }
 
