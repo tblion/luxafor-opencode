@@ -6,7 +6,7 @@ The English and French editions are the references; the Russian, Spanish, and Ge
 
 The OpenCode plugin uses a **Luxafor Orb USB** to show the state of local OpenCode sessions. It also shows the same status in the terminal UI (TUI) and OpenCode Desktop.
 
-> **Experimental:** tested with OpenCode 2.7.0 and one Orb on macOS. On Windows 11 ARM64, CLI installation and all 33 automated tests passed, and the native HID module loaded. No Orb was connected to Windows, so Windows USB control remains unverified. Linux is unvalidated. The npm package is prepared but has not been published.
+> **Experimental:** published on npm as `opencode-luxafor-orb@0.1.0`. Tested with OpenCode 2.7.0 and one Orb on macOS. On Windows 11 ARM64, CLI installation and all 33 automated tests passed, and the native HID module loaded. No Orb was connected to Windows, so Windows USB control remains unverified. Linux is unvalidated.
 
 ## What it does
 
@@ -49,7 +49,7 @@ After one continuous hour in `idle`, the plugin turns the Orb off. The UI then s
 
 ### 1. Add the npm package to OpenCode
 
-After this version is published, add the package name to the existing `plugins` array in your global `opencode.jsonc`. OpenCode will resolve the package and its dependencies through npm:
+Add the package name to the existing `plugins` array in your global `opencode.jsonc`. OpenCode will resolve the package and its dependencies through npm:
 
 Do not replace the rest of your configuration. The package includes a native USB dependency, so installation requires npm registry access and platform-compatible `node-hid` binaries or build tools.
 
@@ -78,7 +78,7 @@ For troubleshooting, see [Troubleshooting](#troubleshooting). Visual checks and 
 
 ## Configuration
 
-Set options on the plugin entry. Before the npm package is published, local development can still use the absolute path to this repository in `package`.
+Set options on the plugin entry. For local development, replace the package name with the absolute path to this repository in `package`.
 
 ```jsonc
 {

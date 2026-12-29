@@ -6,7 +6,7 @@ Las versiones inglesa y francesa son las referencias; las versiones rusa, españ
 
 Este plugin de OpenCode usa un **Luxafor Orb USB** para mostrar el estado de las sesiones locales de OpenCode. El mismo estado aparece en la interfaz de terminal (TUI) y en OpenCode Desktop.
 
-> **Experimental:** probado con OpenCode 2.7.0 y un Orb en macOS. En Windows 11 ARM64 se validaron la instalación del CLI y sus dependencias; pasaron las 33 pruebas automatizadas y se cargó el módulo HID nativo. No se conectó ningún Orb a Windows, por lo que el control USB en Windows sigue sin verificarse. Linux no está validado. El paquete npm está preparado, pero aún no se ha publicado.
+> **Experimental:** publicado en npm como `opencode-luxafor-orb@0.1.0`. Probado con OpenCode 2.7.0 y un Orb en macOS. En Windows 11 ARM64 se validaron la instalación del CLI y sus dependencias; pasaron las 33 pruebas automatizadas y se cargó el módulo HID nativo. No se conectó ningún Orb a Windows, por lo que el control USB en Windows sigue sin verificarse. Linux no está validado.
 
 ## Funciones
 
@@ -49,7 +49,7 @@ Después de una hora continua en estado `idle`, el plugin apaga el Orb. La inter
 
 ### 1. Añade el paquete npm a OpenCode
 
-Cuando se publique esta versión, añade el nombre del paquete al array `plugins` existente de tu `opencode.jsonc` global. OpenCode resolverá el paquete y sus dependencias mediante npm:
+Añade el nombre del paquete al array `plugins` existente de tu `opencode.jsonc` global. OpenCode resolverá el paquete y sus dependencias mediante npm:
 
 No reemplaces el resto de la configuración. El paquete incluye una dependencia USB nativa, por lo que la instalación requiere acceso al registro de npm y binarios `node-hid` o herramientas de compilación compatibles con la plataforma.
 
@@ -78,7 +78,7 @@ Si hay problemas, consulta [Solución de problemas](#solución-de-problemas). A�
 
 ## Configuración
 
-Define las opciones en la entrada del plugin. Antes de que se publique el paquete en npm, para el desarrollo local puedes seguir usando la ruta absoluta a este repositorio en `package`.
+Define las opciones en la entrada del plugin. Para el desarrollo local, sustituye el nombre del paquete por la ruta absoluta a este repositorio en `package`.
 
 ```jsonc
 {

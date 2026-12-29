@@ -6,7 +6,7 @@ Les versions anglaise et française font référence ; les versions russe, espag
 
 Ce plugin OpenCode utilise un **Luxafor Orb USB** pour indiquer l’état des sessions OpenCode locales. Le même statut apparaît dans la TUI et dans OpenCode Desktop.
 
-> **Expérimental :** testé avec OpenCode 2.7.0 et un Orb sur macOS. Sous Windows 11 ARM64, l’installation du CLI et des dépendances ainsi que les 33 tests automatisés ont réussi, et le module HID natif s’est chargé. Aucun Orb n’était connecté à Windows : le pilotage USB sous Windows reste donc à valider. Linux n’est pas validé. Le paquet npm est préparé, mais n’a pas encore été publié.
+> **Expérimental :** publié sur npm sous le nom `opencode-luxafor-orb@0.1.0`. Testé avec OpenCode 2.7.0 et un Orb sur macOS. Sous Windows 11 ARM64, l’installation du CLI et des dépendances ainsi que les 33 tests automatisés ont réussi, et le module HID natif s’est chargé. Aucun Orb n’était connecté à Windows : le pilotage USB sous Windows reste donc à valider. Linux n’est pas validé.
 
 ## Fonctionnement
 
@@ -49,7 +49,7 @@ Après une heure continue à l’état `idle`, le plugin éteint l’Orb. L’in
 
 ### 1. Ajouter le paquet npm à OpenCode
 
-Après la publication de cette version, ajoutez le nom du paquet au tableau `plugins` existant de votre fichier global `opencode.jsonc`. OpenCode résoudra le paquet et ses dépendances via npm :
+Ajoutez le nom du paquet au tableau `plugins` existant de votre fichier global `opencode.jsonc`. OpenCode résoudra le paquet et ses dépendances via npm :
 
 Ne remplacez pas le reste de votre configuration. Le paquet inclut une dépendance USB native ; l’installation nécessite donc l’accès au registre npm ainsi que des binaires `node-hid` ou des outils de compilation compatibles avec la plateforme.
 
@@ -78,7 +78,7 @@ Consultez la section [Dépannage](#dépannage) en cas de problème. Une vérific
 
 ## Configuration
 
-Les options se placent dans l’entrée du plugin. Avant la publication du paquet npm, le développement local peut toujours utiliser le chemin absolu de ce dépôt dans `package`.
+Les options se placent dans l’entrée du plugin. Pour le développement local, remplacez le nom du paquet par le chemin absolu de ce dépôt dans `package`.
 
 ```jsonc
 {
