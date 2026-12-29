@@ -6,7 +6,7 @@ Die englische und französische Fassung sind die Referenzen; die russische, span
 
 Dieses OpenCode-Plugin verwendet einen **Luxafor Orb USB**, um den Status lokaler OpenCode-Sitzungen anzuzeigen. Derselbe Status erscheint in der Terminaloberfläche (TUI) und in OpenCode Desktop.
 
-> **Experimentell:** veröffentlicht auf npm als `opencode-luxafor-orb@0.1.0`. Getestet mit OpenCode 2.7.0 und einem Orb unter macOS. Unter Windows 11 ARM64 wurden CLI- und Abhängigkeitsinstallation validiert; alle 33 automatisierten Tests liefen erfolgreich und das native HID-Modul wurde geladen. Ein Orb war nicht mit Windows verbunden, daher ist die USB-Steuerung unter Windows noch nicht geprüft. Linux ist nicht validiert.
+> **Experimentell:** veröffentlicht auf npm als `opencode-luxafor-orb@0.1.1`. Getestet mit OpenCode 2.7.0 und einem Orb unter macOS. Unter Windows 11 ARM64 wurden CLI- und Abhängigkeitsinstallation validiert; alle 33 automatisierten Tests liefen erfolgreich und das native HID-Modul wurde geladen. Ein Orb war nicht mit Windows verbunden, daher ist die USB-Steuerung unter Windows noch nicht geprüft. Linux ist nicht validiert.
 
 ## Funktionen
 

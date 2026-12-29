@@ -6,7 +6,7 @@ The English and French editions are the references; the Russian, Spanish, and Ge
 
 The OpenCode plugin uses a **Luxafor Orb USB** to show the state of local OpenCode sessions. It also shows the same status in the terminal UI (TUI) and OpenCode Desktop.
 
-> **Experimental:** published on npm as `opencode-luxafor-orb@0.1.0`. Tested with OpenCode 2.7.0 and one Orb on macOS. On Windows 11 ARM64, CLI installation and all 33 automated tests passed, and the native HID module loaded. No Orb was connected to Windows, so Windows USB control remains unverified. Linux is unvalidated.
+> **Experimental:** published on npm as `opencode-luxafor-orb@0.1.1`. Tested with OpenCode 2.7.0 and one Orb on macOS. On Windows 11 ARM64, CLI installation and all 33 automated tests passed, and the native HID module loaded. No Orb was connected to Windows, so Windows USB control remains unverified. Linux is unvalidated.
 
 ## What it does
 
